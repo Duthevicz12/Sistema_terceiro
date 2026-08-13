@@ -1,16 +1,385 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AcademiStack — Frontend React 18 + Backend Python FastAPI</title>
+  <title>AutoFET — Gerador de Grades Escolares | HTML5 + CSS3 + Python FastAPI</title>
+  <meta name="description" content="Sistema de geracao de grades escolares com frontend em HTML5 + CSS3, backend em Python (FastAPI) e banco SQLite.">
+
   <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Folhas de estilo em CSS3 puro -->
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <link rel="stylesheet" href="/css/responsivo.css">
 </head>
-<body class="font-sans antialiased text-slate-800 bg-slate-950 selection:bg-cyan-500 selection:text-white">
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+<body>
+
+  <!-- ===================== CABECALHO (Navbar Fixa) ===================== -->
+  <header class="cabecalho" id="topo">
+    <a href="#topo" class="marca" aria-label="AutoFET - pagina inicial">
+      <span class="marca-icone" aria-hidden="true">📅</span>
+      <span class="marca-texto">
+        <span class="marca-nome">Auto<em>FET</em></span>
+        <span class="marca-badge">v1.0 MVP</span>
+      </span>
+    </a>
+
+    <nav class="nav-principal" aria-label="Navegacao principal">
+      <a href="#como-funciona" class="nav-link">Como Funciona</a>
+      <a href="#importacao" class="botao-destaque">
+        <span>📁 Importar CSVs</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-label="Apresentacao do sistema">
+
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-glow-secundario" aria-hidden="true"></div>
+
+      <div class="hero-conteudo">
+
+        <div class="hero-info">
+
+          <span class="etiqueta-flutuante">
+            <span class="indicador" aria-hidden="true"></span>
+            Sistema de Geracao de Grades
+            <span class="separador">•</span>
+            <strong>Compativeis com FET</strong>
+          </span>
+
+          <h1 class="hero-titulo">
+            Gerador Inteligente de
+            <span class="texto-gradiente">Grades Escolares</span>
+          </h1>
+
+          <p class="hero-descricao">
+            Importe seus dados via CSV, valide e gere automaticamente a grade de horarios usando um
+            <strong>motor de backtracking em Python</strong>, com compatibilidade para exportacao ao formato
+            <strong>FET (Free Timetable)</strong>.
+          </p>
+
+          <a href="#importacao" class="botao-primario">
+            <span>📁 Comecar Importacao CSV</span>
+            <span class="seta" aria-hidden="true">➔</span>
+          </a>
+
+          <ul class="lista-stack" aria-label="Tecnologias utilizadas">
+            <li class="stack-item stack-roxo">🐍 Python 3 + FastAPI</li>
+            <li class="stack-item stack-ciano">🌐 HTML5 + CSS3</li>
+            <li class="stack-item stack-verde">🗄️ SQLite WAL Mode</li>
+            <li class="stack-item stack-ambar">📅 FET Compatible</li>
+          </ul>
+
+        </div>
+
+        <!-- Visualizador de snippets de codigo -->
+        <div class="janela-codigo">
+
+          <div class="janela-barra">
+            <div class="janela-acoes" aria-hidden="true">
+              <span class="bolinha bolinha-rosa"></span>
+              <span class="bolinha bolinha-ambar"></span>
+              <span class="bolinha bolinha-verde"></span>
+              <span class="janela-arquivo" id="nome-arquivo">frontend/index.html</span>
+            </div>
+            <div class="janela-abas" role="tablist" aria-label="Exemplos de codigo">
+              <button class="aba-ativa" id="aba-python" role="tab" data-aba="python">🐍 Python</button>
+              <button role="tab" id="aba-frontend" data-aba="frontend">🌐 HTML/CSS</button>
+            </div>
+          </div>
+
+          <div class="janela-corpo">
+            <pre class="codigo-pre"><code id="codigo-exibido"></code></pre>
+          </div>
+
+          <div class="janela-status">
+            <span class="status-ok"><span class="ponto-pulsante" aria-hidden="true"></span> STATUS 200 OK</span>
+            <span>FastAPI @ :3000</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section class="secao como-funciona" id="como-funciona" aria-label="Como o AutoFET funciona">
+
+      <div class="grade-fundo" aria-hidden="true"></div>
+
+      <div class="secao-cabecalho">
+        <span class="etiqueta-secao">⚙️ Fluxo de Trabalho</span>
+        <h2 class="secao-titulo">Como o <span class="texto-gradiente">AutoFET</span> funciona?</h2>
+        <p class="secao-subtitulo">Um fluxo completo de 4 etapas para transformar dados brutos em uma grade escolar otimizada e valida.</p>
+      </div>
+
+      <div class="grid-etapas">
+
+        <article class="cartao-etapa cartao-roxo">
+          <div class="cartao-cabecalho">
+            <span class="cartao-icone" aria-hidden="true">📁</span>
+            <span class="cartao-badge badge-roxo">Entrada de Dados</span>
+          </div>
+          <div class="cartao-conteudo">
+            <span class="cartao-fase">Fase 1 — Professores, Turmas, Disciplinas, Salas</span>
+            <h3 class="cartao-titulo">Importacao via CSV</h3>
+            <p class="cartao-descricao">Envie arquivos CSV separados por categoria com os dados escolares. O sistema valida automaticamente a integridade referencial e consistencia dos dados.</p>
+          </div>
+          <div class="cartao-rodape">
+            <span>Etapa 1 de 4</span>
+            <span class="cartao-seta" aria-hidden="true">➔</span>
+          </div>
+        </article>
+
+        <article class="cartao-etapa cartao-verde">
+          <div class="cartao-cabecalho">
+            <span class="cartao-icone" aria-hidden="true">✅</span>
+            <span class="cartao-badge badge-verde">Validacao</span>
+          </div>
+          <div class="cartao-conteudo">
+            <span class="cartao-fase">Fase 2 — Verificacao de Dados e Chaves Estrangeiras</span>
+            <h3 class="cartao-titulo">Validacao e Sanitizacao</h3>
+            <p class="cartao-descricao">O backend valida a integridade referencial (professor pertence a disciplina?), duplicatas, turnos validos e formatos corretos antes de persistir no SQLite.</p>
+          </div>
+          <div class="cartao-rodape">
+            <span>Etapa 2 de 4</span>
+            <span class="cartao-seta" aria-hidden="true">➔</span>
+          </div>
+        </article>
+
+        <article class="cartao-etapa cartao-azul">
+          <div class="cartao-cabecalho">
+            <span class="cartao-icone" aria-hidden="true">⚙️</span>
+            <span class="cartao-badge badge-azul">Motor de Calculo</span>
+          </div>
+          <div class="cartao-conteudo">
+            <span class="cartao-fase">Fase 3 — Alocacao Inteligente de Horarios</span>
+            <h3 class="cartao-titulo">Algoritmo Backtracking</h3>
+            <p class="cartao-descricao">Motor em Python que resolve conflitos de horarios, respeita restricoes de professores e aloca salas automaticamente usando backtracking com aleatorizacao.</p>
+          </div>
+          <div class="cartao-rodape">
+            <span>Etapa 3 de 4</span>
+            <span class="cartao-seta" aria-hidden="true">➔</span>
+          </div>
+        </article>
+
+        <article class="cartao-etapa cartao-ciano">
+          <div class="cartao-cabecalho">
+            <span class="cartao-icone" aria-hidden="true">📤</span>
+            <span class="cartao-badge badge-ciano">Exportacao</span>
+          </div>
+          <div class="cartao-conteudo">
+            <span class="cartao-fase">Fase 4 — Tabelas por Turma e Professor</span>
+            <h3 class="cartao-titulo">Exportacao e Visualizacao</h3>
+            <p class="cartao-descricao">Visualize a grade gerada em formato de tabela interativa, filtre por turma ou professor e exporte em CSV. Compativel com o formato XML do FET.</p>
+          </div>
+          <div class="cartao-rodape">
+            <span>Etapa 4 de 4</span>
+            <span class="cartao-seta" aria-hidden="true">➔</span>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ===================== IMPORTACAO E GERACAO ===================== -->
+    <section class="secao importacao" id="importacao" aria-label="Importacao de arquivos e geracao de grade">
+
+      <div class="importacao-glow" aria-hidden="true"></div>
+
+      <div class="importacao-conteudo">
+
+        <div class="secao-cabecalho">
+          <div class="etiqueta-secao">📁 Importacao e Geracao</div>
+          <h2 class="secao-titulo">Importe seus <span class="texto-gradiente">CSVs</span> e gere a grade</h2>
+          <p class="secao-subtitulo">Faca upload dos arquivos CSV com os dados escolares, valide e clique em <strong>Gerar Grade</strong>.</p>
+        </div>
+
+        <!-- Formulario de upload -->
+        <form id="form-upload" class="painel" autocomplete="off">
+
+          <div class="painel-cabecalho">
+            <span class="indicador-painel"><span class="ponto-pulsante" aria-hidden="true"></span> Endpoint: POST /api/grades/upload</span>
+            <span class="painel-aceita">Aceita CSVs</span>
+          </div>
+
+          <div class="grid-arquivos">
+            <div class="campo-arquivo">
+              <label class="campo-rotulo" for="arquivo-professores">Professores (CSV) <em>*</em></label>
+              <input type="file" id="arquivo-professores" name="professores" accept=".csv">
+              <p class="nome-arquivo" id="nome-professores"></p>
+            </div>
+            <div class="campo-arquivo">
+              <label class="campo-rotulo" for="arquivo-turmas">Turmas (CSV) <em>*</em></label>
+              <input type="file" id="arquivo-turmas" name="turmas" accept=".csv">
+              <p class="nome-arquivo" id="nome-turmas"></p>
+            </div>
+            <div class="campo-arquivo">
+              <label class="campo-rotulo" for="arquivo-disciplinas">Disciplinas (CSV) <em>*</em></label>
+              <input type="file" id="arquivo-disciplinas" name="disciplinas" accept=".csv">
+              <p class="nome-arquivo" id="nome-disciplinas"></p>
+            </div>
+            <div class="campo-arquivo">
+              <label class="campo-rotulo" for="arquivo-salas">Salas (CSV) <em>*</em></label>
+              <input type="file" id="arquivo-salas" name="salas" accept=".csv">
+              <p class="nome-arquivo" id="nome-salas"></p>
+            </div>
+            <div class="campo-arquivo">
+              <label class="campo-rotulo" for="arquivo-restricoes">Restricoes (CSV)</label>
+              <input type="file" id="arquivo-restricoes" name="restricoes" accept=".csv">
+              <p class="nome-arquivo" id="nome-restricoes"></p>
+            </div>
+          </div>
+
+          <div class="caixa-erros" id="caixa-erros" hidden>
+            <p class="titulo-erros">Erros de Validacao:</p>
+            <ul class="lista-erros" id="lista-erros"></ul>
+          </div>
+
+          <button type="submit" class="botao-upload" id="botao-upload">
+            <span id="texto-botao-upload">📁 Importar CSVs para o Servidor</span>
+            <span class="spinner" id="spinner-upload" hidden aria-hidden="true"></span>
+          </button>
+
+        </form>
+
+        <!-- Dados cadastrados -->
+        <div class="painel" id="painel-dados" hidden>
+          <h3 class="painel-titulo">📋 Dados Cadastrados no Sistema</h3>
+          <div class="grid-consolidado">
+            <div class="cartao-consolidado">
+              <p class="consolidado-rotulo">Professores</p>
+              <p class="consolidado-valor verde" id="total-professores">0</p>
+            </div>
+            <div class="cartao-consolidado">
+              <p class="consolidado-rotulo">Turmas</p>
+              <p class="consolidado-valor ciano" id="total-turmas">0</p>
+            </div>
+            <div class="cartao-consolidado">
+              <p class="consolidado-rotulo">Disciplinas</p>
+              <p class="consolidado-valor verde" id="total-disciplinas">0</p>
+            </div>
+            <div class="cartao-consolidado">
+              <p class="consolidado-rotulo">Salas</p>
+              <p class="consolidado-valor ambar" id="total-salas">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gerar grade -->
+        <div class="bloco-gerar">
+          <button type="button" class="botao-gerar" id="botao-gerar" disabled>
+            <span id="texto-botao-gerar">⚙️ Gerar Grade Escolar</span>
+            <span class="spinner" id="spinner-gerar" hidden aria-hidden="true"></span>
+          </button>
+
+          <div class="painel" id="painel-resultado" hidden>
+            <div class="resultado-cabecalho">
+              <h3 class="painel-titulo verde">✅ Grade Gerada com Sucesso</h3>
+              <button type="button" class="botao-secundario verde" id="botao-visualizar">Visualizar Grade Completa</button>
+            </div>
+            <div class="grid-estatisticas" id="grid-estatisticas"></div>
+            <p class="resultado-mensagem" id="resultado-mensagem"></p>
+          </div>
+        </div>
+
+        <!-- Historico de execucoes -->
+        <div class="painel" id="painel-historico" hidden>
+          <h3 class="painel-titulo">📜 Historico de Execucoes</h3>
+          <div class="lista-execucoes" id="lista-execucoes"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===================== RODAPE ===================== -->
+  <footer class="rodape">
+    <div class="rodape-superior">
+      <div class="rodape-marca">
+        <span class="marca-nome">📅 AutoFET</span>
+        <p class="rodape-descricao">
+          Sistema de Geracao de <strong class="destaque-roxo">Grades Escolares</strong> com
+          <strong class="destaque-ciano">Python (FastAPI)</strong> + <strong class="destaque-verde">SQLite</strong>.
+        </p>
+      </div>
+      <div class="rodape-badges">
+        <span class="badge-rodape">Backend: Python / FastAPI</span>
+        <span class="badge-rodape">Frontend: HTML5 / CSS3</span>
+        <span class="badge-rodape">Banco: SQLite</span>
+      </div>
+    </div>
+    <div class="rodape-divisao">
+      &copy; 2026 AutoFET - Gerador de Grades Escolares. Desenvolvido para fins academicos e educacionais.
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DE GRADE ===================== -->
+  <div class="modal-overlay" id="modal-grade" hidden aria-hidden="true">
+    <div class="modal-painel" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+      <div class="modal-cabecalho">
+        <div class="modal-titulo-bloco">
+          <div class="modal-icone" aria-hidden="true">📅</div>
+          <div>
+            <h3 class="modal-titulo" id="modal-titulo">Grade Escolar <span class="badge-secundario" id="modal-badge" hidden></span></h3>
+            <p class="modal-subtitulo" id="modal-subtitulo">Visualizacao da grade gerada</p>
+          </div>
+        </div>
+        <div class="modal-controles">
+          <div class="segmento-controle" role="tablist" aria-label="Modo de visualizacao">
+            <button type="button" class="segmento-ativo" id="modo-turma" data-modo="turma">Por Turma</button>
+            <button type="button" id="modo-professor" data-modo="professor">Por Professor</button>
+          </div>
+          <button type="button" class="botao-fechar" id="botao-fechar-modal" aria-label="Fechar modal">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-corpo">
+        <div class="numero-config">Nenhuma grade disponivel</div>
+        <div class="chips" id="chips-grade" hidden></div>
+        <div class="tabela-wrapper" id="tabela-wrapper" hidden>
+          <table class="tabela-grade">
+            <thead>
+              <tr>
+                <th>Periodo</th>
+                <th>Segunda</th>
+                <th>Terca</th>
+                <th>Quarta</th>
+                <th>Quinta</th>
+                <th>Sexta</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-grade"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-rodape">
+        <a class="botao-secundario" id="botao-exportar-csv" href="#" hidden>Exportar CSV</a>
+        <button type="button" class="botao-secundario ml-auto" id="botao-fechar-rodape">Fechar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <!-- Scripts em JavaScript puro -->
+  <script src="/js/app.js" defer></script>
+  <script src="/js/validacao_form.js" defer></script>
 </body>
 </html>

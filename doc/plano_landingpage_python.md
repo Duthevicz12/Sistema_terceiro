@@ -1,4 +1,4 @@
-# Plano de Arquitetura — Sistema Acadêmico em React 18 + Python (FastAPI)
+# Plano de Arquitetura — Sistema Acadêmico em HTML5 + CSS3 + Python (FastAPI)
 
 > **Idioma obrigatório:** 100% do código (variáveis, funções, tabelas, colunas, chaves JSON, rotas **e comentários**) em **português brasileiro**. Comentários devem descrever a lógica em PT-BR em toda função e bloco relevante.
 
@@ -8,7 +8,7 @@
 
 O projeto consiste em um **Sistema Acadêmico Full Stack** composto por duas camadas bem definidas:
 
-1. **Frontend (React 18 + Vite + Tailwind CSS)**: Interface moderna com estilo **Dark Glassmorphism**, baseada em componentes reativos, gerenciamento de estado via Hooks (`useState`, `useEffect`), fontes Google Fonts (*Plus Jakarta Sans* e *Fira Code*), visualizador de snippets de código e modal interativo em tempo real para inspeção dos dados salvos no SQLite.
+1. **Frontend (HTML5 + CSS3)**: Interface estática moderna com estilo **Dark Glassmorphism**, baseada em marcação semântica pura de HTML5 e estilização avançada com CSS3 (Flexbox, Grid, variáveis, gradientes e `backdrop-filter`), sem frameworks ou bibliotecas JavaScript. Utiliza fontes Google Fonts (*Plus Jakarta Sans* e *Fira Code*), visualizador de snippets de código e modal interativo para inspeção dos dados salvos no SQLite.
 2. **Backend (Python 3 + FastAPI + SQLite)**: API RESTful encarregada do roteamento assíncrono, sanitização de inputs contra scripts maliciosos (XSS), tratamento de cabeçalhos de segurança (CORS) e persistência relacional no banco de dados SQLite via módulo nativo `sqlite3` com modo WAL ativo.
 
 ---
@@ -37,24 +37,18 @@ testereact/
 │   └── db/                       # Diretório do banco SQLite (runtime)
 │       └── landing.db            # Arquivo da base de dados local
 │
-├── frontend/                     # Frontend Reativo (React 18 + Vite)
-│   ├── package.json              # Dependências do React (dev, build, preview)
-│   ├── vite.config.js            # Configuração do Vite e proxy da API (/api -> 3000)
-│   ├── tailwind.config.js        # Configuração das rotas de scan do Tailwind CSS
-│   ├── postcss.config.js         # Configuração do PostCSS
-│   ├── index.html                # HTML Base com div #root e fontes do Google
-│   └── src/
-│       ├── main.jsx              # Ponto de entrada do React (ReactDOM.createRoot)
-│       ├── App.jsx               # Componente raiz unificador da interface
-│       ├── index.css             # Estilos globais, fontes e animações glassmorphic
-│       └── components/
-│           ├── Header.jsx        # Navbar fixa com marca AcademiStack
-│           ├── Hero.jsx          # Seção Hero com seletor de snippets de código
-│           ├── Beneficios.jsx    # Cards da arquitetura (Python, React, SQLite)
-│           ├── FormularioLead.jsx# Formulário reativo com máscara e validação
-│           ├── ModalLeads.jsx    # Modal de consulta em tempo real aos leads do SQLite
-│           ├── Toast.jsx         # Componente de notificação flutuante
-│           └── Footer.jsx        # Rodapé institucional
+├── frontend/                     # Frontend Estático (HTML5 + CSS3)
+│   ├── index.html                # Página principal com marcação semântica HTML5
+│   ├── css/
+│   │   ├── estilos.css           # Estilos globais, variáveis e dark glassmorphism
+│   │   ├── componentes.css       # Estilos de header, cards, formulário, modal e toast
+│   │   └── responsivo.css        # Media queries para responsividade mobile/tablet
+│   ├── js/
+│   │   ├── app.js                # Interações da página (menu, modal, toast)
+│   │   └── validacao_form.js     # Máscara de telefone e validação do formulário
+│   └── assets/
+│       ├── fontes/               # Fontes do projeto (Plus Jakarta Sans, Fira Code)
+│       └── imagens/              # Logo e imagens institucionais
 │
 ├── doc/
 │   ├── plano_landingpage_python.md   # ← Este documento
@@ -66,7 +60,7 @@ testereact/
 
 ---
 
-## 3. Instruções de Ativação e Execução do Servidor React e Backend
+## 3. Instruções de Ativação e Execução do Servidor Python e Frontend
 
 ### 3.1 Instalação das Dependências
 
@@ -77,10 +71,12 @@ python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 ```
 
-Instalar pacotes da aplicação React frontend:
+### 3.2 Execução do Frontend
+
+O frontend em **HTML5 + CSS3** é 100% estático e não requer instalação de dependências nem build. Ele é servido diretamente pelo FastAPI a partir da pasta `frontend/` (estáticos), bastando iniciar o servidor:
 ```bash
-cd ../frontend
-npm install
+cd api
+python main.py
 ```
 
 ---
@@ -113,7 +109,7 @@ CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status_atendimento);
 
 | Método | Rota | Descrição |
 |---|---|---|
-| `GET` | `/` | Servidor estático da aplicação React (`frontend/dist`) |
+| `GET` | `/` | Servidor estático do frontend em HTML5 + CSS3 (`frontend/`) |
 | `GET` | `/api/health` | Health Check do servidor Python (`{"sucesso": true, "mensagem": "API funcionando!"}`) |
 | `POST` | `/api/leads` | Cadastrar novo lead com validação e sanitização |
 | `GET` | `/api/leads` | Listar leads cadastrados no SQLite com paginação (`pagina`, `limite`) |

@@ -2,19 +2,17 @@ import os
 from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 
-# Carrega variáveis de ambiente do arquivo .env da pasta api
 caminho_env = Path(__file__).resolve().parent.parent / '.env'
 load_dotenv(dotenv_path=caminho_env)
 
-from .rotas.lead_rotas import router as lead_router
+from .rotas.grade_rotas import router as grade_router
 
-app = FastAPI(title="API Landing Page Lead Capture - Python")
+app = FastAPI(title="AutoFET - Sistema de Geracao de Grades Escolares")
 
-# Configuração de CORS
 origem_permitida = os.getenv("ORIGEM_PERMITIDA", "*")
 origens = [origem_permitida] if origem_permitida != "*" else ["*"]
 
@@ -26,35 +24,45 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Registra rotas da API
-app.include_router(lead_router, prefix="/api")
+app.include_router(grade_router, prefix="/api")
 
 @app.get("/api/health")
 def health_check():
-    return {"sucesso": True, "mensagem": "API funcionando!"}
+    return {"sucesso": True, "mensagem": "API AutoFET funcionando!"}
 
-# Servir arquivos estáticos do frontend (dist ou raiz do frontend)
-caminho_dist = Path(__file__).resolve().parent.parent.parent / 'frontend' / 'dist'
+# ----------------------------------------------------------------------
+# Frontend estático em HTML5 + CSS3 (servido diretamente da pasta frontend/)
+# ----------------------------------------------------------------------
 caminho_frontend = Path(__file__).resolve().parent.parent.parent / 'frontend'
-pasta_estatica = caminho_dist if caminho_dist.exists() else caminho_frontend
 
-if pasta_estatica.exists():
-    app.mount("/static", StaticFiles(directory=str(pasta_estatica)), name="static")
+caminho_css = caminho_frontend / 'css'
+caminho_js = caminho_frontend / 'js'
+caminho_assets = caminho_frontend / 'assets'
 
-@app.get("/{full_path:path}")
-async def servir_frontend_ou_fallback(request: Request, full_path: str):
-    # Se a requisição for para a API, deixa o FastAPI responder 404 caso a rota não exista
-    if full_path.startswith("api"):
-        return FileResponse(status_code=404, path="")
+if caminho_css.exists():
+    app.mount("/css", StaticFiles(directory=str(caminho_css)), name="css")
 
-    # Tenta entregar o arquivo solicitado (ex: assets, css, js, imagens)
-    caminho_arquivo = pasta_estatica / full_path
-    if full_path and caminho_arquivo.is_file():
-        return FileResponse(caminho_arquivo)
+if caminho_js.exists():
+    app.mount("/js", StaticFiles(directory=str(caminho_js)), name="js")
 
-    # Fallback para a Landing Page SPA (index.html)
-    index_path = pasta_estatica / "index.html"
+if caminho_assets.exists():
+    app.mount("/assets", StaticFiles(directory=str(caminho_assets)), name="assets")
+
+@app.get("/", include_in_schema=False)
+def servir_pagina_inicial():
+    index_path = caminho_frontend / "index.html"
     if index_path.is_file():
         return FileResponse(index_path)
+    return JSONResponse(status_code=404, content={"erro": "Pagina nao encontrada"})
 
-    return {"erro": "Página não encontrada"}
+@app.get("/{full_path:path}", include_in_schema=False)
+async def servir_frontend_ou_fallback(request: Request, full_path: str):
+    if full_path.startswith("api"):
+        return JSONResponse(status_code=404, content={"detalhe": "Rota nao encontrada"})
+    caminho_arquivo = caminho_frontend / full_path
+    if full_path and caminho_arquivo.is_file():
+        return FileResponse(caminho_arquivo)
+    index_path = caminho_frontend / "index.html"
+    if index_path.is_file():
+        return FileResponse(index_path)
+    return {"erro": "Pagina nao encontrada"}

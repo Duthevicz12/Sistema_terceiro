@@ -1,0 +1,143 @@
+/* ========================================================================
+   responsivo.css — Media queries para responsividade (mobile/tablet/desktop)
+   ======================================================================== */
+
+/* ---------- Tablet / telas médias (>= 640px) ---------- */
+@media (min-width: 640px) {
+  .grid-arquivos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-consolidado {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-estatisticas {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .botao-destaque span {
+    padding: 0.625rem 1.25rem;
+  }
+}
+
+/* ---------- Desktop (>= 768px) ---------- */
+@media (min-width: 768px) {
+  .nav-link {
+    display: inline-block;
+  }
+
+  .hero {
+    padding: 8rem 1.5rem 6rem;
+  }
+
+  .marca-descricao {
+    display: block;
+    font-size: 0.6875rem;
+    color: var(--texto-suave);
+    margin-top: 0.125rem;
+  }
+
+  .marca-nome {
+    font-size: 1.375rem;
+  }
+
+  .grid-etapas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .secao {
+    padding: 6rem 1.5rem;
+  }
+
+  .importacao-conteudo {
+    gap: 2.5rem;
+  }
+
+  .painel {
+    padding: 2.5rem;
+  }
+
+  .hero-info {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .etiqueta-flutuante {
+    margin: 0;
+  }
+
+  .hero-descricao {
+    margin: 0;
+  }
+
+  .botao-primario {
+    margin: 0;
+  }
+
+  .lista-stack {
+    justify-content: flex-start;
+  }
+
+  .rodape-superior {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+  }
+
+  .godape-marca .marca-nome {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Telas grandes (>= 1024px) ---------- */
+@media (min-width: 1024px) {
+  .hero-conteudo {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+  }
+
+  .hero-info {
+    grid-column: span 7;
+  }
+
+  .janela-codigo {
+    grid-column: span 5;
+  }
+
+  .grid-etapas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-arquivos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .secao {
+    padding: 6rem 2rem;
+  }
+
+  .hero {
+    padding: 8rem 2rem 6rem;
+  }
+}
+
+/* ---------- Telas extras pequenas (<= 480px) ---------- */
+@media (max-width: 480px) {
+  .hero-titulo {
+    font-size: 2rem;
+  }
+
+  .grid-consolidado,
+  .grid-estatisticas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal-cabecalho {
+    padding: 1.25rem;
+  }
+
+  .cartao-etapa {
+    padding: 1.25rem;
+  }
+}

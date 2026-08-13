@@ -1,103 +1,74 @@
-# 🎓 Sistema Acadêmico de Captura de Leads — React 18 + Python (FastAPI) + SQLite
+# AutoFET — Sistema de Geração de Grades Escolares — HTML5 + CSS3 + Python (FastAPI) + SQLite
 
-> **Projeto Acadêmico Full Stack:** Aplicação moderna baseada em componentes reativos em **React 18 (Vite + Tailwind CSS)** com estética **Dark Glassmorphic** e API RESTful robusta de alta performance em **Python 3 (FastAPI + Uvicorn)** com banco de dados **SQLite**.
-
----
-
-## 📋 Sobre o Projeto
-
-Este projeto consiste em um **Sistema Acadêmico de Captura e Gestão de Leads** desenvolvido para demonstrar a integração de ponta a ponta entre uma interface web reativa em **React 18** e um servidor de API em **Python (FastAPI)** com persistência relacional no **SQLite**.
-
-A aplicação conta com uma interface futurista baseada em **Dark Glassmorphism**, tipografia com **Google Fonts**, validação e sanitização estrita de dados no servidor contra ataques XSS, além de um **modal interativo em tempo real** para consultar os leads gravados diretamente no SQLite via API.
+> **Projeto Acadêmico Full Stack:** Sistema automatizado de geração de grades escolares com frontend estático em **HTML5 + CSS3** com estética **Dark Glassmorphism** e API RESTful em **Python 3 (FastAPI + Uvicorn)** com banco de dados **SQLite** e motor de alocação em **backtracking**.
 
 ---
 
-## 🎨 Destaques da Interface & Experiência do Usuário
+## 1. Visão Geral da Arquitetura
 
-- 🌌 **Estética Dark Glassmorphism:** Cores futuristas (tons de slate, ciano React e azul Python), transparências com `backdrop-blur` e efeitos neon (*glow*).
-- 🔤 **Tipografia Importada (Google Fonts):** Utilização das fontes *Plus Jakarta Sans* para a interface e *Fira Code* para amostras de código.
-- 💻 **Visualizador Interativo de Código:** Abas interativas no banner principal alternando entre trechos de código do backend em **Python (FastAPI)** e do frontend em **React (Hooks)**.
-- 🗄️ **Inspector de Banco de Dados ao Vivo (`ModalLeads.jsx`):** Modal flutuante que permite aos usuários e avaliadores consultar e atualizar em tempo real a lista de leads cadastrados no SQLite via rota `GET /api/leads`.
+O projeto consiste em um **Sistema de Geração de Grades Escolares** composto por duas camadas bem definidas:
 
----
-
-## 🛠️ Tecnologias Utilizadas
-
-### **Frontend (React 18 + Vite + Tailwind CSS)**
-- **React 18** — Biblioteca declarativa e baseada em componentes reativos para criação de interfaces modernas.
-- **Vite** — Ferramenta de build de última geração com Hot Module Replacement (HMR) instantâneo.
-- **Tailwind CSS v3** — Framework CSS utilitário para estilização rápida, responsiva e elegante.
-- **JSX & React Hooks** — Gerenciamento de estado de formulário (`useState`, `useEffect`), máscaras dinâmicas e integração assíncrona com a API via `fetch`.
-
-### **Backend (Python 3 + FastAPI + SQLite)**
-- **Python 3.13** — Linguagem principal de desenvolvimento do backend.
-- **FastAPI** — Framework web moderno e de altíssima performance para construção de APIs RESTful.
-- **Uvicorn** — Servidor ASGI ultrarrápido para execução da aplicação FastAPI.
-- **Pydantic & Validadores** — Sanitização de dados contra ataques XSS (`html.escape`), tratamento de erros e validação de e-mails/telefones.
-- **SQLite (sqlite3)** — Banco de dados relacional leve e embutido com suporte a *Prepared Statements* e modo WAL (Write-Ahead Logging).
-- **CORS Middleware** — Permissão e controle de requisições Cross-Origin entre React e Python.
+1. **Frontend (HTML5 + CSS3)**: Interface estática moderna com estilo **Dark Glassmorphism**, baseada em marcação semântica de HTML5 e estilização avançada com CSS3 (Flexbox, Grid, variáveis, gradientes e `backdrop-filter`), sem frameworks ou dependências. Utiliza fontes Google Fonts (*Plus Jakarta Sans* e *Fira Code*), formulário de upload de CSVs por categoria e modal interativo para visualização da grade gerada por **Turma** ou **Professor**.
+2. **Backend (Python 3 + FastAPI + SQLite)**: API RESTful encarregada do roteamento assíncrono, sanitização de inputs contra scripts maliciosos (XSS), tratamento de cabeçalhos de segurança (CORS), persistência relacional no banco de dados SQLite via módulo nativo `sqlite3` com modo WAL ativo e o **motor de geração de grades** baseado em *backtracking*, com compatibilidade de exportação ao formato **FET (Free Timetable)**.
 
 ---
 
-## 📁 Estrutura de Arquivos do Projeto
+## 2. Estrutura Completa de Diretórios
 
 ```text
-testereact/
-├── api/                          # Backend API RESTful em Python
-│   ├── db/                       # Banco de dados SQLite (criado em runtime)
-│   │   └── landing.db            # Arquivo da base de dados local
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── conexao_banco.py  # Conexão SQLite (row_factory dict, WAL mode)
-│   │   ├── controladores/
-│   │   │   └── lead_controlador.py# Lógica de negócio (cadastrar e listar leads)
-│   │   ├── rotas/
-│   │   │   └── lead_rotas.py     # Endpoints HTTP da aplicação (/api/leads)
-│   │   ├── utilitarios/
-│   │   │   └── validadores.py    # Funções de sanitização e validação
-│   │   └── app.py                # FastAPI app, CORS, estáticos e fallback SPA
+terceiro_Sistema/
+├── api/                          # Backend Python
 │   ├── .env                      # Variáveis de ambiente (PORT=3000, ORIGEM_PERMITIDA=*)
-│   ├── iniciar_banco.py          # Criação da tabela de leads e índices SQLite
+│   ├── requirements.txt          # Dependências do servidor Python (fastapi, uvicorn, etc.)
+│   ├── iniciar_banco.py          # Script DDL de criação das tabelas no SQLite (autofet.db)
 │   ├── main.py                   # Ponto de entrada do servidor Uvicorn (Porta 3000)
-│   ├── package.json              # Atalho para scripts de desenvolvimento
-│   └── requirements.txt          # Dependências do Python (FastAPI, Uvicorn, etc.)
-│
-├── frontend/                     # Frontend Reativo em React 18 + Vite
 │   ├── src/
-│   │   ├── components/           # Componentes React Modulares
-│   │   │   ├── Header.jsx        # Navbar fixa com marca AcademiStack e status
-│   │   │   ├── Hero.jsx          # Banner principal com visualizador de código
-│   │   │   ├── Beneficios.jsx    # Cards da arquitetura (Python, React, SQLite, Segurança)
-│   │   │   ├── FormularioLead.jsx# Formulário reativo com máscara e validação
-│   │   │   ├── ModalLeads.jsx    # Modal de consulta em tempo real aos leads do SQLite
-│   │   │   ├── Toast.jsx         # Componente de notificação flutuante
-│   │   │   └── Footer.jsx        # Rodapé acadêmico com atalhos de sistema
-│   │   ├── App.jsx               # Componente raiz da aplicação
-│   │   ├── main.jsx              # Ponto de entrada do React (ReactDOM)
-│   │   └── index.css             # Estilos globais, fontes e animações glassmorphic
-│   ├── index.html                # Ponto de montagem HTML com Google Fonts
-│   ├── vite.config.js            # Configuração do Vite e proxy da API (/api -> 3000)
-│   ├── tailwind.config.js        # Configuração do Tailwind CSS
-│   ├── postcss.config.js         # Configuração PostCSS
-│   └── package.json              # Dependências do React e scripts Vite
+│   │   ├── app.py                # Configuração do FastAPI, CORS, rotas e estáticos
+│   │   ├── server.py             # Script auxiliar de execução
+│   │   ├── config/
+│   │   │   └── conexao_banco.py  # Conexão SQLite com row_factory dict e modo WAL
+│   │   ├── controladores/
+│   │   │   └── grade_controlador.py # Regras de negócio da geração de grades
+│   │   ├── rotas/
+│   │   │   └── grade_rotas.py    # Rotas da API (/api/grades/*)
+│   │   └── servicos/
+│   │       ├── parser_csv.py     # Leitura e validação dos arquivos CSV
+│   │       ├── validacao.py      # Sanitização e validação dos inputs (XSS)
+│   │       ├── motor_grade.py    # Motor de alocação em backtracking
+│   │       └── xml_fet.py        # Geração de XML e execução do FET
+│   │
+│   └── db/                       # Diretório do banco SQLite (runtime)
+│       └── autofet.db            # Arquivo da base de dados local
+│
+├── frontend/                     # Frontend Estático (HTML5 + CSS3)
+│   ├── index.html                # Página principal com marcação semântica HTML5
+│   ├── css/
+│   │   ├── estilos.css           # Estilos globais, variáveis e dark glassmorphism
+│   │   ├── componentes.css       # Estilos de header, cards, formulário, modal e toast
+│   │   └── responsivo.css        # Media queries para responsividade mobile/tablet
+│   ├── js/
+│   │   ├── app.js                # Interações da página (menu, modal, toast)
+│   │   └── validacao_form.js     # Validação e envio do formulário de upload de CSVs
+│   └── assets/
+│       ├── fontes/               # Fontes do projeto (Plus Jakarta Sans, Fira Code)
+│       └── imagens/              # Logo e imagens institucionais
 │
 ├── doc/                          # Documentação técnica do projeto
-│   ├── plano_landingpage_python.md   # Especificação técnica oficial da arquitetura Python
-│   └── plano_landingpage_nodejs.md   # Documentação de referência da versão legada em Node.js
+│   ├── plano_landingpage_python.md   # ← Especificação oficial da arquitetura Python
+│   ├── plano_landingpage_nodejs.md   # Histórico da versão legada em Node.js
+│   └── escopo_do_projeto.md          # Escopo e visão geral do sistema
 │
-├── .gitignore                    # Arquivos ignorados pelo Git (.venv, node_modules, dist, db)
-└── README.md                     # Documentação oficial do projeto
+├── .gitignore                    # Especificação de arquivos ignorados pelo Git (.venv, etc.)
+└── README.md                     # Guia de instalação e documentação oficial
 ```
 
 ---
 
-## ⚡ Guia Rápido: Como Executar o Servidor React e o Backend Python
+## 3. Instruções de Ativação e Execução do Servidor Python e Frontend
 
-### **1. Instalar as Dependências (Primeira Execução)**
+### 3.1 Instalação das Dependências
 
-Abra o terminal na raiz do projeto e execute:
-
-**Backend (API Python):**
+Instalar pacotes do servidor backend Python:
 ```bash
 cd api
 python -m venv .venv
@@ -107,20 +78,15 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -r requirements.txt
 ```
 
-**Frontend (React 18 + Vite):**
-```bash
-cd ../frontend
-npm install
-```
+O frontend em **HTML5 + CSS3** é 100% estático e não requer instalação de dependências nem compilação. Ele é servido diretamente pelo FastAPI a partir da pasta `frontend/`.
 
 ---
 
-### 🚀 **2. Executar o Projeto em Modo de Desenvolvimento (Recomendado)**
+### 3.2 Executar o Projeto (Backend + Frontend Estático)
 
-No modo de desenvolvimento, o servidor React roda via Vite na porta **5173** com atualização instantânea no navegador (Hot Reload) e redirecionamento de requisições de API para a porta **3000**.
+Como o frontend é estático e servido pelo próprio FastAPI, basta iniciar apenas o servidor Python, que disponibiliza a interface na porta **3000** e a API.
 
-#### **Passo 1: Iniciar o Servidor Backend (Python + FastAPI)**
-No primeiro terminal:
+#### Passo 1: Iniciar o Servidor Backend (Python + FastAPI)
 ```bash
 cd api
 # Windows:
@@ -128,70 +94,117 @@ cd api
 # Linux/Mac:
 # .venv/bin/python main.py
 ```
-> O servidor iniciará na porta **3000** (`http://localhost:3000`).
+> O servidor iniciará na porta **3000** (`http://localhost:3000`) servindo tanto a interface **HTML5 + CSS3** quanto a API.
 
-#### **Passo 2: Iniciar o Servidor Frontend (React)**
-Abra um **segundo terminal** no VS Code ou terminal de sua preferência:
-```bash
-cd frontend
-npm run dev
-```
-> O Vite iniciará o servidor React na porta **5173** (`http://localhost:5173`).
-
-#### **Passo 3: Acessar no Navegador**
-- 🌐 **Interface React (Modo Dev):** [http://localhost:5173](http://localhost:5173)
-- 🔌 **API Python (Health Check):** [http://localhost:3000/api/health](http://localhost:3000/api/health)
+#### Passo 2: Acessar no Navegador
+- **Interface Frontend (HTML5 + CSS3):** [http://localhost:3000](http://localhost:3000)
+- **API Python (Health Check):** [http://localhost:3000/api/health](http://localhost:3000/api/health)
 
 ---
 
-### 📦 **3. Executar o Projeto em Modo de Produção (Build Único)**
+### 3.3 Como Parar o Servidor e Liberar a Porta
 
-Caso prefira compilar a aplicação React e servir tudo através do servidor Python/FastAPI na porta **3000**:
+Para encerrar o servidor no terminal, pressione **`Ctrl` + `C`**. Caso ocorra erro de porta ocupada (3000):
 
-1. **Gerar a compilação de produção do React:**
-   ```bash
-   cd frontend
-   npm run build
-   ```
-   *Isso criará a pasta otimizada `frontend/dist`.*
-
-2. **Iniciar o servidor backend Python:**
-   ```bash
-   cd ../api
-   .venv\Scripts\python main.py
-   ```
-
-3. **Acessar no navegador:**
-   - 🌐 **Aplicação Completa em Produção:** [http://localhost:3000](http://localhost:3000)
-
----
-
-## 🛑 Como Parar os Servidores e Liberar Portas
-
-Para encerrar os servidores no terminal:
-- Pressione **`Ctrl` + `C`** e confirme com **`S`** (no Windows) ou encerre a sessão do terminal.
-
-Caso ocorra erro de porta ocupada (3000 / 5173):
 - **Windows (PowerShell):**
   ```powershell
   npx kill-port 3000
-  npx kill-port 5173
   ```
 - **Linux / Mac (Terminal):**
   ```bash
-  npx kill-port 3000 5173
+  npx kill-port 3000
   ```
 
 ---
 
-## 🗄️ Endpoints da API RESTful
+## 4. Modelagem do Banco de Dados (SQLite)
+
+O banco de dados SQLite (`api/db/autofet.db`) é instanciado automaticamente pelo script `iniciar_banco.py` ao iniciar o servidor.
+
+```sql
+CREATE TABLE IF NOT EXISTS professores (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome                TEXT    NOT NULL UNIQUE,
+    carga_minima        INTEGER DEFAULT 20,
+    carga_maxima        INTEGER DEFAULT 40
+);
+
+CREATE TABLE IF NOT EXISTS turmas (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome                TEXT    NOT NULL UNIQUE,
+    ano                 TEXT    NOT NULL,
+    turno               TEXT    NOT NULL DEFAULT 'manha'
+                                CHECK(turno IN ('manha','tarde','noite')),
+    qtd_alunos          INTEGER DEFAULT 40
+);
+
+CREATE TABLE IF NOT EXISTS salas (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome                TEXT    NOT NULL UNIQUE,
+    capacidade          INTEGER DEFAULT 40
+);
+
+CREATE TABLE IF NOT EXISTS disciplinas (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome                TEXT    NOT NULL,
+    professor_id        INTEGER NOT NULL,
+    turma_id            INTEGER NOT NULL,
+    aulas_semanais      INTEGER NOT NULL DEFAULT 4,
+    FOREIGN KEY (professor_id) REFERENCES professores(id),
+    FOREIGN KEY (turma_id)     REFERENCES turmas(id)
+);
+
+CREATE TABLE IF NOT EXISTS restricoes (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    tipo                TEXT    NOT NULL
+                                CHECK(tipo IN ('professor_dia','sala_fixa')),
+    professor_id        INTEGER,
+    turma_id            INTEGER,
+    sala_id             INTEGER,
+    dia_semana          TEXT,
+    FOREIGN KEY (professor_id) REFERENCES professores(id),
+    FOREIGN KEY (turma_id)     REFERENCES turmas(id),
+    FOREIGN KEY (sala_id)      REFERENCES salas(id)
+);
+
+CREATE TABLE IF NOT EXISTS execucoes (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    criada_em           TEXT    DEFAULT (datetime('now','localtime')),
+    status              TEXT    DEFAULT 'pendente'
+                                CHECK(status IN ('pendente','processando','sucesso','erro')),
+    resumo              TEXT,
+    resultado_json      TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_disc_prof ON disciplinas(professor_id);
+CREATE INDEX IF NOT EXISTS idx_disc_turma ON disciplinas(turma_id);
+```
+
+> A conexão é feita em modo **WAL (Write-Ahead Logging)** com `row_factory` do tipo *dict* para retorno dos dados em formato de objetos (arquivo `conexao_banco.py`).
+
+---
+
+## 5. Endpoints da API RESTful
 
 | Método | Rota | Descrição |
 |---|---|---|
-| `GET` | `/` | Servidor estático da aplicação React (`frontend/dist`) |
-| `GET` | `/api/health` | Health Check do servidor Python (`{"sucesso": true, "mensagem": "API funcionando!"}`) |
-| `POST` | `/api/leads` | Cadastrar novo lead no banco SQLite |
-| `GET` | `/api/leads` | Listar leads cadastrados no SQLite (`pagina`, `limite`) |
+| `GET` | `/` | Servidor estático do frontend em HTML5 + CSS3 (`frontend/`) |
+| `GET` | `/api/health` | Health Check do servidor Python (`{"sucesso": true, "mensagem": "API AutoFET funcionando!"}`) |
+| `POST` | `/api/grades/upload` | Envio dos CSVs (professores, turmas, disciplinas, salas, restrições) com validação e sanitização |
+| `GET` | `/api/grades/dados` | Listar os dados cadastrados no SQLite (professores, turmas, disciplinas, salas e restrições) |
+| `POST` | `/api/grades/gerar` | Gerar uma nova grade escolar via motor de backtracking e salvar a execução |
+| `GET` | `/api/grades/execucoes` | Listar o histórico de execuções da geração de grades |
+| `GET` | `/api/grades/execucoes/{execucao_id}` | Obter os detalhes de uma execução (grade gerada em JSON) |
+| `GET` | `/api/grades/exportar/{execucao_id}` | Exportar a grade gerada em arquivo CSV (download) |
+
+---
+
+## 6. Fluxo de Trabalho da Aplicação
+
+1. **Importação via CSV** — Envio de arquivos CSV separados por categoria (professores, turmas, disciplinas, salas e restrições).
+2. **Validação e Sanitização** — Verificação de integridade referencial, duplicatas e formatos, com sanitização contra XSS (`html.escape`).
+3. **Motor de Cálculo** — Algoritmo de **backtracking** em Python que resolve conflitos de horários, respeita restrições de professores e aloca salas automaticamente.
+4. **Exportação e Visualização** — Visualização da grade em tabela interativa por turma/professor e exportação em **CSV**, com compatibilidade ao formato **XML do FET** (`xml_fet.py`).
 
 ---
 

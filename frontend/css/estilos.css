@@ -1,0 +1,214 @@
+/* ========================================================================
+   estilos.css — Estilos globais, variáveis e dark glassmorphism
+   Frontend do AutoFET em HTML5 + CSS3 puro
+   ======================================================================== */
+
+/* ---------- Variáveis de design (Dark Glassmorphism) ---------- */
+:root {
+  /* Cores base (slate) */
+  --cor-fundo: #020617;
+  --cor-superficie: #0f172a;
+  --cor-superficie-alta: #1e293b;
+  --cor-borda: #1e293b;
+  --cor-borda-suave: #334155;
+
+  /* Textos */
+  --texto-primario: #f8fafc;
+  --texto-secundario: #cbd5e1;
+  --texto-suave: #94a3b8;
+  --texto-fraco: #64748b;
+
+  /* Paleta de marca */
+  --roxo: #a855f7;
+  --roxo-claro: #c084fc;
+  --ciano: #22d3ee;
+  --ciano-claro: #67e8f9;
+  --verde: #34d399;
+  --ambar: #fbbf24;
+  --rosa: #fb7185;
+  --azul: #38bdf8;
+
+  /* Gradiente da marca */
+  --gradiente-marca: linear-gradient(to right, var(--roxo-claro), var(--ciano), var(--verde));
+  --gradiente-marca-suave: linear-gradient(to right, #a855f7, #22d3ee, #34d399);
+
+  /* Tipografia */
+  --fonte-principal: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fonte-codigo: 'Fira Code', monospace;
+
+  /* Efeitos glass */
+  --vidro: rgba(15, 23, 42, 0.75);
+  --vidro-forte: rgba(15, 23, 42, 0.88);
+  --desfoque: blur(16px);
+
+  /* Raios dos cantos */
+  --raio-lg: 1rem;
+  --raio-xl: 1.25rem;
+  --raio-2xl: 1.5rem;
+  --raio-3xl: 1.75rem;
+}
+
+/* ---------- Reset básico ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--texto-primario);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+code,
+pre {
+  font-family: var(--fonte-codigo);
+}
+
+::selection {
+  background: var(--ciano);
+  color: #020617;
+}
+
+/* ---------- Texto com gradiente ---------- */
+.texto-gradiente {
+  background: var(--gradiente-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Scrollbar personalizada ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cor-superficie-alta);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-borda-suave);
+}
+
+/* ---------- Utilitários de glassmorphism ---------- */
+.glass-card {
+  background: var(--vidro);
+  backdrop-filter: var(--desfoque);
+  -webkit-backdrop-filter: var(--desfoque);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Efeitos de brilho (glow) ---------- */
+.brilho-python {
+  box-shadow: 0 0 40px -10px rgba(55, 118, 171, 0.4);
+}
+
+.brilho-roxo {
+  box-shadow: 0 0 40px -10px rgba(168, 85, 247, 0.4);
+}
+
+/* ---------- Animações ---------- */
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animar-flutuar {
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+@keyframes pulsar-brilho {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animar-pulsar-brilho {
+  animation: pulsar-brilho 4s ease-in-out infinite;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animar-aparecer {
+  animation: aparecer 0.25s ease-out forwards;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ---------- Toast (notificação flutuante) ---------- */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--raio-lg);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.toast-sucesso {
+  background: #16a34a;
+}
+
+.toast-erro {
+  background: #dc2626;
+}
